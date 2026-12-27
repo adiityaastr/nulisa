@@ -1,5 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Logo Caldera">
-<title>Logo Caldera</title>
-<path fill="#2B2A27" d="M255.92 123.53A128 128 0 1 1 132.47 0.08A22.26 22.26 0 0 1 130.91 44.57A83.48 83.48 0 1 0 211.43 125.09A22.26 22.26 0 0 1 255.92 123.53Z"/>
-<path fill="#5C3EB8" d="M94.61 121.04A40.35 40.35 0 1 1 175.3 121.04A40.35 40.35 0 1 1 94.61 121.04Z"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 256 256"
+   version="1.1"
+   id="svg2"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <title
+     id="title1">Nulisa</title>
+  <rect
+     width="256"
+     height="256"
+     rx="58"
+     fill="#3437a6"
+     id="rect1" />
+  <g
+     transform="translate(63.92 -108.74000000000001) scale(1.78)"
+     id="g2">
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#ffffff;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1;opacity:1"
+       d="m 0,76 a 12,12 0 0 0 -12,12 v 42 A 12,12 0 0 0 0,142 12,12 0 0 0 12,130 V 88 A 12,12 0 0 0 0,76 Z"
+       id="path1" />
+    <path
+       fill="#fff"
+       d="M-12 178V124A48 48 0 0 1 84 124V178a12 12 0 0 1-12 12H53.5Q50.5 190 50.5 187C50.5 177.4 60.5 170.2 60.5 152.2C60.5 132.4 46 114.4 36 96C26 114.4 11.5 132.4 11.5 152.2C11.5 170.2 21.5 177.4 21.5 187Q21.5 190 18.5 190H0A12 12 0 0 1-12 178Z"
+       id="path2" />
+    <circle
+       cx="36"
+       cy="159"
+       r="9.5"
+       fill="#fff"
+       id="circle2" />
+  </g>
 </svg>

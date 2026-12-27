@@ -1,4 +1,4 @@
-/* Gerak situs Caldera. Tanpa pustaka. Halaman tetap utuh bila berkas ini tidak berjalan. */
+/* Gerak situs Nulisa. Tanpa pustaka. Halaman tetap utuh bila berkas ini tidak berjalan. */
 (function () {
   "use strict";
   var akar = document.documentElement;
@@ -25,18 +25,16 @@
   var menu = document.getElementById("menu");
   menu.addEventListener("click", function (e) { if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover(); });
 
-  // Logo Caldera: digambar ulang saat disorot, memantul saat ditekan
+  // Logo Nulisa: menekan saat ditekan (gerak saat disorot ada di gaya.css)
   document.querySelectorAll(".merek,.ikon-app,.inti").forEach(function (l) {
     var selesai;
     function main(kelas, lama) {
       clearTimeout(selesai);
-      l.classList.remove("gambar", "tekan");
+      l.classList.remove("tekan");
       void l.offsetWidth; // mulai lagi dari awal
       l.classList.add(kelas);
       selesai = setTimeout(function () { l.classList.remove(kelas); }, lama);
     }
-    l.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") main("gambar", 850); });
-    l.addEventListener("focus", function () { if (l.matches(":focus-visible")) main("gambar", 850); });
     l.addEventListener("pointerdown", function () { main("tekan", 500); });
     // Di halaman depan, logo kembali ke atas tanpa memuat ulang supaya geraknya tidak terpotong
     l.addEventListener("click", function (e) {
@@ -117,7 +115,7 @@
   function setelahTampil() { if ("requestIdleCallback" in window) requestIdleCallback(muatAdegan, { timeout: 1200 }); else setTimeout(muatAdegan, 300); }
   if (document.readyState === "complete") setelahTampil(); else addEventListener("load", setelahTampil);
 
-  // Kawah: shader di belakang pembuka
+  // Tinta: shader di belakang pembuka
   var tempat = document.querySelector("[data-kawah]");
   if (!tempat) return;
   var kanvas = tempat.querySelector("canvas"), cincin = tempat.querySelector(".cincin");
@@ -133,20 +131,20 @@
     "void main(){",
     // satuan: jari-jari luar cincin = 1, y ke atas
     "vec2 q=(gl_FragCoord.xy*skala-pusat)/jari;float r=length(q);",
-    // jarak ke busur; celahnya di kanan atas seperti logo
-    "float d=(q.x>0.&&q.y>0.)?min(length(q-vec2(.826,0.)),length(q-vec2(0.,.826))):abs(r-.826);",
+    // jarak ke lengkung huruf n: busur di atas, dua kaki lurus ke bawah
+    "float d=q.y>0.?abs(r-.826):abs(abs(q.x)-.826);",
     "vec2 u=q*3.2;float g=n(u+vec2(waktu*.10,-waktu*.16));g=n(u*1.4+g*2.2+vec2(-waktu*.07,waktu*.12));",
-    "float tepi=.174+(g-.5)*(.012+.10*luap);",
-    "float isi=smoothstep(tepi+.006,tepi-.006,d);",
-    "vec3 w=mix(c,b,smoothstep(-1.,0.,q.y));w=mix(w,a,smoothstep(0.,1.,q.y));",
-    // urat bara mengalir di badan cincin, lebih terang di dekat penunjuk
+    "float serat=n(u*3.1+g*3.+vec2(waktu*.05,waktu*.09));float tepi=.150+(g-.5)*(.13+.12*luap)+(serat-.5)*.05;",
+    "float isi=smoothstep(tepi+.018,tepi-.035,d)*(.80+.20*serat);",
+    "vec3 w=mix(c,b,smoothstep(-1.1,-.1,q.y));w=mix(w,a,smoothstep(0.,1.,q.y));",
+    // arus tinta mengalir di badan lengkung, lebih terang di dekat penunjuk
     "float urat=pow(1.-abs(g-.5)*2.,5.);float dekat=exp(-dot(q-arah,q-arah)*9.);",
     "float nyala=urat*(.30+.7*luap+.55*dekat)*kuat*smoothstep(-.95,.2,q.y);",
     "w=mix(w,api,clamp(nyala,0.,.85));",
     // pijar lembut di sekitar tepi
     "float pijar=exp(-max(d-tepi,0.)*7.)*(.16+.35*luap)*kuat*(1.-isi);",
-    // percikan yang naik saat meluap
-    "vec2 s=vec2(q.x*16.,q.y*16.-waktu*1.6);vec2 k=floor(s);float z=h(k);vec2 t=fract(s)-.5-vec2(z-.5,h(k+7.)-.5)*.6;",
+    // tetes yang jatuh saat tinta pertama menyebar
+    "vec2 s=vec2(q.x*16.,q.y*16.+waktu*1.6);vec2 k=floor(s);float z=h(k);vec2 t=fract(s)-.5-vec2(z-.5,h(k+7.)-.5)*.6;",
     "float bara=step(.93,z)*smoothstep(.10,.0,length(t))*luap*smoothstep(.75,.2,d);",
     "float al=clamp(isi*.88+pijar+bara,0.,1.);",
     "vec3 o=w*isi*.88+a*pijar+api*bara;",
@@ -198,8 +196,8 @@
   function warna() {
     var g = gelap();
     function v(u, h) { gl.uniform3f(u, parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4), 16) / 255); }
-    v(U.a, g ? "7A58E4" : "C9B8FA"); v(U.b, g ? "3A2580" : "DDD2FC"); v(U.c, g ? "120D22" : "F1ECFE");
-    v(U.api, g ? "C4B0FF" : "A184F2");
+    v(U.a, g ? "585DE4" : "B8BAFA"); v(U.b, g ? "252980" : "D2D3FC"); v(U.c, g ? "0D0E22" : "ECEDFE");
+    v(U.api, g ? "B0B3FF" : "8488F2");
     // di layar sempit teks berada di atas cincin, jadi nyalanya diredupkan
     gl.uniform1f(U.kuat, (g ? 0.85 : 0.6) * (lebar < 700 ? 0.45 : 1));
   }
